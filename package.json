@@ -1,0 +1,9 @@
+{
+  "name": "toolshed",
+  "version": "1.0.0",
+  "description": "A neighbourhood tool library: lend what you own, borrow what you need.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
