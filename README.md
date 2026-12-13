@@ -1,26 +1,19 @@
-# Toolshed
+# Toolshed (Java edition)
 
-A neighbourhood tool library. People list tools and household items they own; neighbours request to borrow them; owners approve, decline, and mark items returned.
+A neighbourhood tool library. People list tools and household items; neighbours request to borrow them; owners approve, decline, and mark items returned.
 
 ## Run it
-Requires Node 18 or newer. No packages to install.
+Requires **JDK 17 or newer**. No Maven, Gradle or libraries needed.
 
-    npm start        # http://localhost:3000
-    npm test         # end-to-end API test
+    java Server.java            # then open http://localhost:3000
+    ./test.sh                   # in a second terminal: end-to-end API check
 
-Set `PORT` or `DB_FILE` environment variables to change the port or data location.
-
-## Features
-- Accounts with scrypt-hashed passwords, 14-day sessions, rate-limited sign-in
-- Add, search, filter and remove items; each has a maximum loan length
-- Borrow flow: request → approve or decline → mark returned (only the owner can approve or return; only the borrower can cancel)
-- Approving one request automatically declines other pending requests for that item
-- Dashboard of incoming requests, your own requests, and your items
+Environment variables: `PORT` (default 3000), `DB_FILE` (default data.json).
 
 ## Structure
-    server.js        REST API + static file server + JSON file storage
-    test.js          API integration test
-    public/          index.html, style.css, app.js (single-page frontend)
+    Server.java    REST API, static file server, JSON storage, password hashing (PBKDF2)
+    public/        single-page frontend (index.html, app.js, style.css)
+    test.sh        API test using curl
 
 ## API
     POST /api/register | /api/login | /api/logout     GET /api/me
@@ -29,4 +22,4 @@ Set `PORT` or `DB_FILE` environment variables to change the port or data locatio
     POST /api/requests/:id/(approve|decline|cancel|returned)
 
 ## Growing it
-The JSON file store suits a single neighbourhood. For many users, swap the `db` object for SQLite or PostgreSQL; all data access is in `server.js`.
+Data lives in one JSON file, fine for a single neighbourhood. For more users, replace the `db` map with JDBC and SQLite or PostgreSQL.
